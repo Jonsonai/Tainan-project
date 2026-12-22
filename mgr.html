@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="新舜主管">
+<meta name="theme-color" content="#403b36">
+<link rel="manifest" href="mgr.webmanifest">
+<link rel="apple-touch-icon" href="icon-mgr-180.png">
+<link rel="icon" href="icon-mgr-192.png">
+<title>新舜營造｜管理版</title>
+<style>
+:root{--bg:#fafafa;--card:#fff;--ink:#2b2826;--mut:#69635d;--line:#dcdad5;--pri:#b55a0b;--hd:#403b36;--org:#e07f26;--ok:#1f7a45;--bad:#b3261e;--amb:#c98a00;--soft:#eceae5}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+a{color:var(--pri)}
+header{background:var(--hd);color:#fff;border-bottom:2px solid var(--org);position:sticky;top:0;z-index:9;padding-top:env(safe-area-inset-top)}
+.bar{max-width:1120px;margin:auto;padding:8px 16px;display:flex;align-items:center;gap:10px}
+.brand{color:#fff;text-decoration:none;font-weight:800;font-size:21px;line-height:1.2;flex:1;letter-spacing:.04em;padding:4px 0}
+.brand small{display:block;font-weight:300;font-size:12px;letter-spacing:.1em;color:#d5d0ca}
+.role{background:var(--org);color:#231a12;font-size:13px;font-weight:700;padding:2px 8px;border-radius:3px;margin-left:6px;letter-spacing:0;vertical-align:2px}
+.hb{background:none;border:1px solid #ffffff70;border-radius:3px;color:#fff;min-height:44px;min-width:44px;padding:0 11px;position:relative;text-decoration:none;display:inline-flex;align-items:center;font-size:15px}
+.hb b{position:absolute;top:-7px;right:-7px;background:var(--bad);color:#fff;border-radius:10px;font-size:12px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+#sync{font-size:12px;color:#d5d0ca;max-width:120px;line-height:1.2;text-align:right}
+main{max-width:1120px;width:100%;margin:auto;padding:16px 16px 70px;flex:1}
+footer{background:#222;color:#d9d6d2;text-align:center;font-size:13px;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+h1{font-size:27px;line-height:1.25;margin:6px 0 12px;font-weight:300}h1 b{font-weight:800}h2{font-size:19px;margin:22px 0 10px}
+.crumb{margin:2px 0 0;font-size:14px}
+.band{background:var(--org);color:#231a12;margin:26px calc(50% - 50vw) 18px;padding:14px 16px;text-align:center;font-size:23px}.band small{display:block;font-size:12px;letter-spacing:.2em;font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:16px;margin-bottom:14px}.card>h2:first-child{margin-top:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.btn{background:var(--card);border:1px solid var(--line);border-radius:3px;min-height:44px;padding:8px 15px;font-weight:600;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink)}
+.btn.p{background:var(--pri);border-color:var(--pri);color:#fff}.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}.btn.d{color:var(--bad)}.btn.big{min-height:52px;font-size:17px;padding:10px 20px}
+input:not([type=checkbox]):not([type=file]),select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid #aab;border-radius:3px;background:#fff;font-size:16px}
+textarea{min-height:84px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.grid .w{grid-column:1/-1}
+label{display:block;font-size:14px;color:var(--mut)}label>input,label>select,label>textarea{margin-top:3px;color:var(--ink)}
+.chk{display:inline-flex;gap:8px;align-items:center;min-height:44px;color:var(--ink);font-size:16px}.chk input{width:22px;height:22px}
+.mut{color:var(--mut);font-size:14px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.kpi>*{background:#fff;padding:11px 13px;color:var(--mut);font-size:13px;text-decoration:none}.kpi b{display:block;font-size:26px;line-height:1.15;color:var(--ink)}.kpi .hot b{color:var(--bad)}.kpi .up b{color:var(--ok)}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
+.mods a{background:#fff;border:1px solid var(--line);border-radius:3px;padding:13px 14px;color:inherit;text-decoration:none;display:flex;justify-content:space-between;gap:8px;min-height:58px;align-items:center;font-weight:700;box-shadow:0 2px 3px #0000001a}
+.mods a:hover{border-color:var(--org);color:var(--pri)}.mods span{color:var(--mut);font-weight:500;font-size:14px;white-space:nowrap;display:flex;gap:6px;align-items:center}
+.item{display:flex;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:3px;padding:12px 14px;margin-bottom:8px;gap:12px;align-items:center;color:inherit;text-decoration:none}
+.item>div{flex:1}.item b{display:block;overflow-wrap:anywhere}.item small{color:var(--mut);font-size:14px}
+.tag{font-size:13px;font-weight:700;padding:3px 9px;border-radius:3px;background:var(--soft);white-space:nowrap}.tag.bad{background:#f8dedb;color:var(--bad)}.tag.ok{background:#d8ecdf;color:var(--ok)}.tag.mid{background:#fbe6d6;color:#8a3d0c}
+.lt{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;white-space:nowrap}.lt i{width:13px;height:13px;border-radius:50%;background:#b9b5ae;flex:none;box-shadow:0 0 0 2px #fff,0 0 0 3px #0002}
+.lt-green i{background:#22a35a}.lt-amber i{background:#f0a400;animation:blink 1.4s infinite}.lt-red i{background:#d93025}.lt-gray{color:var(--mut)}
+@keyframes blink{50%{opacity:.35}}
+.pjs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.pj{background:#fff;box-shadow:0 2px 6px #00000024;text-decoration:none;color:inherit;border-radius:3px;overflow:hidden;display:block}.pj:hover{box-shadow:0 4px 14px #0000003a}
+.pjb{padding:14px 16px 16px}.pjb>b{font-size:18px;display:block}.pj small{display:block;color:var(--mut);font-size:14px}
+.big{font-size:34px;font-weight:800;line-height:1}
+.strip{display:grid;gap:10px}.ln .lh{display:flex;justify-content:space-between;gap:8px;font-size:15px;margin-bottom:3px}
+.segs{display:flex;gap:2px;height:32px}.segs i,.segs button{flex:1;background:#e4e1db;border-radius:2px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;overflow:hidden;white-space:nowrap;color:#4a4540;border:0;padding:0 2px;animation:fin .45s both}
+.segs .s50{background:#f2b27c}.segs .s100{background:#b55a0b;color:#fff}.segs .chg{box-shadow:inset 0 0 0 3px #1a7f37;animation:fin .45s both,pulse 1.2s .5s 3}
+@keyframes fin{from{opacity:0;transform:scaleY(.3)}}@keyframes pulse{50%{box-shadow:inset 0 0 0 3px #1a7f37,0 0 0 4px #1a7f3755}}
+.mini .segs{height:9px}.mini .segs i{font-size:0}.mini .lh{font-size:13px;margin-bottom:1px}.mini{gap:5px}
+.lg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin-top:8px}.lg i{display:inline-block;width:14px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:4px}
+.prog .segs{height:48px}.prog .segs button{font-size:12px;flex-direction:column;line-height:1.2}.prog .segs button b{font-size:14px}
+.pbar{height:10px;background:var(--soft);position:relative;margin:8px 0 4px;border-radius:2px}.pbar i{position:absolute;left:0;top:0;bottom:0;background:var(--org);border-radius:2px}.pbar s{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--hd)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;overflow-wrap:anywhere}th{background:var(--soft);font-weight:700}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.rows{border-top:1px solid var(--line)}.r{display:grid;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);align-items:end;grid-template-columns:repeat(var(--n),1fr) 44px}
+.x{border:0;background:none;color:var(--bad);font-size:22px;min-height:44px;width:44px}
+.phs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}.phs figure{margin:0;position:relative}.phs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px;display:block;margin-bottom:4px}.phs .x{position:absolute;right:4px;top:4px;background:#fff}
+canvas.sg{width:100%;max-width:420px;height:140px;border:1px dashed #8b9b9d;border-radius:3px;background:#fff;touch-action:none;display:block}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:4px}.tabs a{flex:none;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:3px;padding:8px 13px;font-weight:600;min-height:42px;display:flex;align-items:center;gap:6px}.tabs a.on{background:var(--hd);border-color:var(--hd);color:#fff}
+.warn{background:#fbe6d6;border:1px solid #e9b58f;border-radius:3px;padding:10px 14px;margin-bottom:14px}.note{background:#fff8e6;border-left:4px solid var(--amb);padding:10px 14px;margin-bottom:14px}.bad-note{background:#fdecea;border-left:4px solid var(--bad);padding:10px 14px;margin-bottom:14px}
+.gantt td{padding:0;height:28px;min-width:22px;border-color:#e6e3de}.gantt td.on{background:var(--org)}.gantt td.td{box-shadow:inset 2px 0 0 var(--bad)}.gantt th{font-size:11px;font-weight:500;text-align:center;padding:3px 1px}.gantt td.nm{padding:4px 8px;min-width:130px;font-size:14px}.gantt .we{background:#f4f2ee}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:11px 18px;border-radius:3px;z-index:20;max-width:92vw;box-shadow:0 4px 16px #0005}
+#print{display:none}
+@media(max-width:680px){table.wide{min-width:600px}table.f tr{display:grid;grid-template-columns:6.5em 1fr}table.f th:empty,table.f td:empty{display:none}table.f td[colspan]{grid-column:2}.kpi{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.mods{grid-template-columns:1fr 1fr}.mods a{flex-direction:column;align-items:flex-start;gap:2px}.r{grid-template-columns:1fr 1fr}.r .x{grid-column:2;justify-self:end}h1{font-size:23px}.brand{font-size:18px}#sync{display:none}}
+@media print{@page{size:A4;margin:12mm}@page land{size:A4 landscape;margin:10mm}
+html,body{display:block!important;overflow:visible!important;background:#fff;font-size:10.5pt;color:#000;min-height:0}body>*:not(#print){display:none!important}#print{display:block}#print .land{page:land}
+#print h1{text-align:center;font-size:16pt;margin:0;font-weight:700}#print h2{text-align:center;font-size:13pt;margin:2px 0 10px}#print h3{font-size:11.5pt;margin:12px 0 5px}
+#print th,#print td{border:1px solid #444;padding:4px 6px}#print th{background:#eee}#print *{-webkit-print-color-adjust:exact;print-color-adjust:exact}#print tr,#print figure,#print .ln{break-inside:avoid}
+#print .pg{display:grid;grid-template-columns:1fr 1fr;gap:8px}#print figure{margin:0}#print .pg img{width:100%;height:58mm;object-fit:contain;border:1px solid #888}
+#print .sig{display:grid;grid-template-columns:1fr 1fr;border:1px solid #444;margin-top:12px;break-inside:avoid}#print .sig div{padding:6px;min-height:24mm}#print .sig div+div{border-left:1px solid #444}#print .sig img{height:15mm;display:block}
+#print .segs{height:18px}#print .segs i{animation:none;font-size:8pt}#print .gantt td{height:16px;min-width:0}}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="#">新舜營造<span class="role">管理版</span><small>Hsin Shun Construction</small></a><div id="sync"></div><a class="hb" id="bell" href="#q" aria-label="待簽核">簽核</a><a class="hb" href="#set">設定</a></div></header>
+<main id="app"></main><footer id="ft"></footer><div id="toast" hidden role="status"></div><div id="print"></div>
+<script>
+'use strict';
+const ROLE='mgr',MGR=ROLE==='mgr';
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>ymd(new Date());
+const addD=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return ymd(d)},mon=s=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()-(d.getDay()+6)%7);return ymd(d)};
+const fmt=(n,d=1)=>Number(n||0).toLocaleString('zh-TW',{maximumFractionDigits:d,minimumFractionDigits:0});
+const sg=n=>(n>0?'+':n<0?'−':'')+fmt(Math.abs(n));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const tm=t=>{const d=new Date(t);return`${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+let tt;function toast(m,ms=3200){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,ms)}
+
+/* ---------- 表單定義 ---------- */
+const F=s=>s.split(';').map(x=>{const[l,k,t='text',o='']=x.split('|');return{l,k,t,o:o?o.split(','):[]}});
+const ROW=(l,k,s)=>({l,k,t:'rows',c:F(s)});
+const T={
+log:{n:'工程日誌',sign:1,f:[...F('日期|date|date;上午天氣|w1|select|晴,陰,雨,豪雨;下午天氣|w2|select|晴,陰,雨,豪雨'),{l:'重要事項完成度',k:'prog',t:'prog'},...F('今日施工摘要|work|area'),ROW('出工人數','men','廠商|v;工種|t;人數|q|number'),ROW('機具','mac','機具|v;數量|q|number'),...F('安全衛生|safe|area;明日預定進度|next|area;重要事項／需主管協助|note|area;現場照片|ph|photo')]},
+meet:{n:'會議紀錄',sign:1,f:[...F('日期|date|date;會議名稱|title;地點|loc;主席|chair;出席人員|who|area'),ROW('議題與決議','it','議題|a;決議|b;負責|v;期限|d|date;狀態|st|select|未完成,已完成'),...F('照片|ph|photo')]},
+week:{n:'週進度',sign:1,f:F('週起始日（週一）|ws|date;本週進度|wp|wk;本週完成工作|done|area;下週預定|next|area;問題與需協助事項|issue|area')},
+w3:{n:'三週工作進度表',sign:1,land:1,f:[...F('起始日（週一）|ws|date'),ROW('工項','it','工項|a;開始|s|date;結束|e|date;廠商|v'),{l:'',k:'g',t:'w3'}]},
+qc:{n:'品管查核',f:[...F('查核日期|date|date;檢查表|tpl|tpl;位置|loc;施工廠商|vendor'),ROW('查核項目','it','項目|a;結果|r|select|合格,不合格,不適用;說明|b'),...F('照片|ph|photo')]},
+defect:{n:'缺失追蹤',f:F('發現日期|date|date;類別|cat|select|品質,安全衛生,環境,其他;位置|loc;責任廠商|vendor;缺失說明|title|area;改善期限|due|date;改善狀態|st2|select|待改善,待複查,已結案;改善前照片|ph|photo;改善後照片|ph2|photo;複查說明|memo|area')},
+survey:{n:'現地會勘',f:F('會勘日期|date|date;會勘事由|title;地點／樁號|loc;參與單位|who|area;定位|geo|geo;會勘結果|res|area;後續辦理事項|todo|area;照片|ph|photo')},
+rem:{n:'重要事項提醒',f:F('事項|title;期限|due|date;時間|tm|time;說明|memo|area;已完成|ok|check')}};
+const ORD=['log','meet','week','w3','qc','defect','survey','rem'];
+const TP=`放樣工程|基準點與高程複核;軸線尺寸符合圖說;牆柱位置線清楚;開口位置標示;測量紀錄完整
+基樁工程|樁位偏差量測;鑽掘深度確認;沉泥清除;鋼筋籠尺寸與吊放;混凝土澆置連續性
+連續壁工程|導溝尺寸與高程;穩定液性質試驗;挖掘深度與垂直度;鋼筋籠吊放與接頭清理;特密管埋入深度;超音波檢測紀錄
+排樁工程|樁位與間距;樁長與垂直度;樁間止水處理;帽梁鋼筋;混凝土強度試體
+止水灌漿工程|孔位與孔深;漿液配比;灌漿壓力;灌漿量紀錄;止水成效確認
+開挖工程|開挖深度與分階;邊坡或擋土狀況;抽排水設施;監測數據檢視;周邊護欄與警示
+安全支撐工程|支撐位置與高程;接頭螺栓鎖固;預壓力施加紀錄;中間柱垂直度;圍令背填密實
+回填工程|回填材料檢查;分層厚度;夯實度試驗;積水與雜物清除;地下管線保護
+地工監測|儀器位置與保護;初始值建立;量測頻率;警戒值比對;異常通報紀錄
+模板工程|尺寸與高程;垂直水平度;支撐間距與固定;脫模劑塗布;清潔口與清潔;預留孔位置
+鋼筋工程|號數與支數;間距;搭接長度與位置;彎鉤角度與長度;保護層墊塊;開口補強筋
+鋼筋續接器|續接器型號;車牙長度與保護;鎖緊標記;錯位配置;抽樣試驗報告
+混凝土澆置|配比與送貨單核對;坍流度或坍度試驗;氯離子檢測;試體製作;振動搗實;澆置時間間隔
+混凝土養護|養護方式;養護天數;表面裂縫檢查;蜂窩與冷縫檢查;拆模時間
+預力工程|套管線形與固定;鋼腱數量;施拉順序;伸長量比對;套管灌漿
+鋼構製作|鋼材出廠證明;尺寸檢查;銲道外觀;非破壞檢測;防銹塗裝膜厚
+鋼構安裝|錨栓位置與高程;柱垂直度;高強度螺栓鎖固;現場銲接檢測;臨時固定與斜撐
+鋼承板工程|搭接長度;剪力釘數量與銲接;邊緣收頭;開孔補強;臨時支撐
+砌磚工程|磚材潤濕;灰縫厚度與飽滿;垂直水平度;拉結筋設置;門楣與開口處理
+輕隔間工程|放樣位置;骨架間距;填充材密實;板材接縫錯開;開口補強;防火填塞
+水泥粉刷|底層清理與濕潤;灰誌設置;粉刷厚度;平整度;空鼓檢查;分格縫
+地坪整體粉光|高程與洩水;表面平整度;切割縫;養護;裂縫檢查
+磁磚工程|底層平整度;磁磚計畫對縫;黏著材塗布;空鼓檢查;填縫飽滿;轉角收邊
+石材工程|石材編號與色差;固定件規格;背填或乾掛檢查;縫寬;表面保護
+油漆工程|底材含水與清潔;批土平整;底漆塗布;面漆道數;色差與流掛
+防水工程|底層清理與乾燥;陰陽角補強;塗布厚度與道數;落水頭收頭;蓄水試驗;保護層
+外牆防水|螺桿孔填補;窗框塞水路;接縫處理;淋水試驗;滲漏檢查
+屋頂隔熱工程|防水層確認;隔熱材厚度;鋪設接縫;洩水坡度;保護層伸縮縫
+天花板工程|高程線;吊筋間距;骨架水平;設備開孔位置;板面平整與收邊
+門窗工程|框體尺寸;垂直水平度;固定片間距;塞水路;開關順暢;五金配件
+防火門工程|認證標示核對;門框填塞;自動關閉功能;門縫間隙;五金符合認證
+帷幕牆工程|固定座位置;鎖固與銲接;填縫膠;層間防火填塞;水密氣密試驗
+欄杆扶手|高度與間距;固定強度;銲道研磨;防銹處理;表面完整
+電氣配管|管徑與路徑;彎曲半徑;固定間距;接線盒位置;管口保護
+電氣配線|線徑與顏色;接線端子鎖固;絕緣電阻測試;回路標示;接地連接
+配電盤工程|箱體固定;銘牌與回路圖;開關容量;接地;送電前測試
+接地工程|接地棒位置;接地線規格;接續處理;接地電阻量測;測試紀錄
+給水配管|管材規格;接頭施作;固定與保溫;試壓紀錄;沖洗消毒
+排水配管|洩水坡度;清潔口位置;存水彎;通氣管;滿水或通水試驗
+消防配管|管材與接頭;撒水頭間距;吊架固定;試壓紀錄;防火填塞
+火警系統|探測器位置;配線與標示;受信總機功能;警鈴測試;連動測試
+空調工程|風管尺寸與吊架;保溫完整;風管漏風;冷凝水排水;運轉測試
+電梯工程|機坑尺寸與防水;導軌垂直度;機房設備;安全裝置;運轉測試
+施工架與高架作業|基腳與墊板;繫牆桿;踏板滿鋪;護欄與上下設備;檢查標示;安全帶掛點
+工地安全衛生巡檢|個人防護具;開口護欄與安全網;臨時用電漏電斷路器;動火管制與滅火器;吊掛範圍管制;環境整潔`.split('\n').map(x=>{const[n,i]=x.split('|');return{n,i:i.split(';')}});
+
+/* ---------- 資料庫 ---------- */
+let db=null,ALL=new Map(),S={},bc=null;
+const SETK='_set_'+ROLE;
+const openDB=()=>new Promise((ok,no)=>{const q=indexedDB.open('xinshun-office',1);q.onupgradeneeded=()=>q.result.createObjectStore('o',{keyPath:'id'});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+const tx=(m,f)=>new Promise((ok,no)=>{if(!db)return ok();const t=db.transaction('o',m),r=f(t.objectStore('o'));t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>no(t.error)});
+async function save(o){o.upd=Date.now();if(!o.demo)o.dirty=1;ALL.set(o.id,o);await tx('readwrite',s=>s.put(o));bc?.postMessage(o.id);schedPush()}
+const putSet=()=>tx('readwrite',s=>s.put(S));
+const projs=()=>[...ALL.values()].filter(o=>o.kind==='proj'&&!o.del).sort((a,b)=>(a.ord??9)-(b.ord??9)||a.n.localeCompare(b.n));
+const recs=(p,t)=>[...ALL.values()].filter(o=>o.kind==='rec'&&!o.del&&(!p||o.p===p)&&(!t||o.t===t)).sort((a,b)=>(b.d.date||b.d.ws||b.d.due||'').localeCompare(a.d.date||a.d.ws||a.d.due||'')||b.upd-a.upd);
+const P=id=>ALL.get(id);
+const OK=r=>r.st==='待簽核'||r.st==='已簽核';
+const rdate=r=>r.d.date||r.d.ws||r.d.due||'';
+const ttl=r=>T[r.t].n+(r.t==='log'?'':r.d.title?'｜'+r.d.title:r.d.tpl?'｜'+r.d.tpl:'');
+
+/* ---------- 進度計算 ---------- */
+function progOf(p,day,before){const L=recs(p.id,'log').filter(r=>OK(r)&&r.d.prog&&(before?r.d.date<day:r.d.date<=day));return L[0]?.d.prog||{}}
+const itemPct=(x,a)=>x.secs.length?x.secs.reduce((t,_,j)=>t+(+(a||[])[j]||0),0)/x.secs.length:0;
+const projPct=(p,st)=>{const it=p.items||[],W=it.reduce((t,x)=>t+(+x.w||0),0)||1;return it.reduce((t,x)=>t+(+x.w||0)*itemPct(x,st[x.k]),0)/W};
+const planPct=p=>{if(!p.start||!p.end)return null;const a=new Date(p.start),b=new Date(p.end),n=new Date(today());return Math.max(0,Math.min(100,(n-a)/(b-a)*100))};
+function stat(p){const D=today(),cur=progOf(p,D),has=recs(p.id,'log').some(r=>r.d.date===D&&OK(r)),prev=has?progOf(p,D,1):cur,all=projPct(p,cur),pl=planPct(p);return{cur,prev,has,all,day:has?all-projPct(p,prev):0,week:all-projPct(p,progOf(p,mon(D),1)),plan:pl,diff:pl==null?null:all-pl}}
+function strip(p,o={}){const s=o.st||stat(p),mini=o.mini;return`<div class="strip${mini?' mini':''}">${(p.items||[]).map((x,i)=>{const a=s.cur[x.k]||[],b=s.prev[x.k]||[];return`<div class="ln"><div class="lh"><b>${esc(x.k)} ${esc(x.n)}</b><span>${fmt(itemPct(x,a),0)}%${mini?'':`<span class="mut">（權重 ${esc(x.w)}%）</span>`}</span></div><div class="segs">${x.secs.map((z,j)=>{const v=+a[j]||0,c=(+b[j]||0)!==v;return`<i class="s${v}${c?' chg':''}" style="animation-delay:${(i*x.secs.length+j)*25}ms" title="${esc(z)}：${v}%">${mini?'':esc(z)}</i>`}).join('')}</div></div>`}).join('')}</div>${mini?'':'<div class="lg"><span><i style="background:#e4e1db"></i>未開始 0%</span><span><i style="background:#f2b27c"></i>施工中 50%</span><span><i style="background:#b55a0b"></i>完成 100%</span><span><i style="box-shadow:inset 0 0 0 3px #1a7f37"></i>今日更新</span></div>'}`}
+const pbar=(a,pl)=>`<div class="pbar"><i style="width:${a}%"></i>${pl==null?'':`<s style="left:calc(${pl}% - 1px)" title="預定 ${fmt(pl)}%"></s>`}</div>`;
+const stOf=r=>r?(r.st||'草稿'):'未填';
+const LT={'未填':'gray','草稿':'gray','待簽核':'amber','已簽核':'green','退回':'red'};
+const dot=(s,txt=true)=>`<span class="lt lt-${LT[s]||'gray'}"><i></i>${txt?esc(s==='草稿'?'未送出':s):''}</span>`;
+const todayLog=p=>recs(p.id,'log').find(r=>r.d.date===today());
+const dueOf=r=>{if(r.t==='defect')return r.d.st2==='已結案'?'':r.d.due;if(r.t==='rem')return r.d.ok?'':r.d.due;if(r.t==='meet')return'';return''};
+const overdue=p=>{const D=today();let n=recs(p).filter(r=>{const u=dueOf(r);return u&&u<D}).length;for(const m of recs(p,'meet'))n+=(m.d.it||[]).filter(i=>i.st!=='已完成'&&i.d&&i.d<D).length;return n};
+const pending=()=>recs().filter(r=>T[r.t].sign&&r.st==='待簽核');
+
+/* ---------- 共用畫面元件 ---------- */
+function item(r,showP){const s=T[r.t].sign?stOf(r):'',u=dueOf(r),l=u&&u<today();return`<a class="item" href="#r/${r.id}"><div><b>${esc(ttl(r))}</b><small>${esc([rdate(r),showP?P(r.p)?.n:'',r.by,r.d.loc,r.d.vendor].filter(Boolean).join('・'))}${u?`　${l?'逾期':'期限'} ${u}`:''}</small></div>${l?'<span class="tag bad">逾期</span>':''}${r.t==='defect'&&r.d.st2?`<span class="tag ${r.d.st2==='已結案'?'ok':'mid'}">${esc(r.d.st2)}</span>`:''}${r.t==='rem'&&r.d.ok?'<span class="tag ok">完成</span>':''}${s?dot(s):''}</a>`}
+function pcard(p){const s=stat(p),lg=todayLog(p);return`<a class="pj" href="#p/${p.id}"><div class="pjb"><b>${esc(p.n)}</b><small>${esc([p.owner,p.amt,p.eng&&'工程師 '+p.eng].filter(Boolean).join('｜'))}</small>
+ <div style="display:flex;align-items:flex-end;gap:12px;margin:10px 0 2px"><span class="big">${fmt(s.all)}<small style="display:inline;font-size:15px">%</small></span><span class="mut">今日 <b style="color:${s.day>0?'var(--ok)':'inherit'}">${sg(s.day)}%</b>　本週 ${sg(s.week)}%${s.diff!=null?`<br>預定 ${fmt(s.plan)}%　${s.diff<-3?'<b style="color:var(--bad)">落後 '+fmt(-s.diff)+'%</b>':s.diff>3?'超前 '+fmt(s.diff)+'%':'符合預定'}`:''}</span></div>${pbar(s.all,s.plan)}
+ <div style="margin:10px 0">${strip(p,{st:s,mini:1})}</div><div style="display:flex;gap:14px;flex-wrap:wrap"><span class="mut">今日日誌</span>${dot(stOf(lg))}${MGR?`<span class="tag ${pending().filter(r=>r.p===p.id).length?'mid':''}">待簽 ${pending().filter(r=>r.p===p.id).length}</span>`:''}</div></div></a>`}
+
+/* ---------- 列印與唯讀內容 ---------- */
+const head=(t,r)=>`<h1>${esc(S.co||'新舜營造有限公司')}</h1><h2>${esc(t)}</h2>`;
+function progTable(p,pr){return(p.items||[]).map(x=>`<tr><td>${esc(x.k)} ${esc(x.n)}</td><td>${x.secs.map((z,j)=>`${esc(z)}：<b>${+(pr[x.k]||[])[j]||0}%</b>`).join('　')}</td><td class="n">${fmt(itemPct(x,pr[x.k]),0)}%</td></tr>`).join('')}
+function gantt(d){const s=d.ws||mon(today()),D=today(),days=[...Array(21)].map((_,i)=>addD(s,i)),wk='日一二三四五六';
+ return`<div class="scroll"><table class="gantt"><tr><th rowspan="2" style="text-align:left">工項</th>${[0,1,2].map(w=>`<th colspan="7">第 ${w+1} 週 ${days[w*7].slice(5).replace('-','/')}</th>`).join('')}</tr><tr>${days.map(x=>`<th class="${[0,6].includes(new Date(x+'T12:00').getDay())?'we':''}">${+x.slice(8)}<br>${wk[new Date(x+'T12:00').getDay()]}</th>`).join('')}</tr>${(d.it||[]).map(i=>`<tr><td class="nm">${esc(i.a)}${i.v?`<br><span class="mut">${esc(i.v)}</span>`:''}</td>${days.map(x=>`<td class="${i.s&&i.e&&x>=i.s&&x<=i.e?'on':''}${x===D?' td':''}"></td>`).join('')}</tr>`).join('')}</table></div>`}
+function wkInfo(r){const p=P(r.p),s=r.d.ws||mon(today()),e=addD(s,6);if(!p)return'';const a=projPct(p,progOf(p,s,1)),b=projPct(p,progOf(p,e));return`本週進度 ${sg(b-a)}%（${fmt(a)}% → ${fmt(b)}%）`}
+function body(r){const d=r.d,p=P(r.p),sm=[['工程名稱',p?.n],['填報人',r.by]],big=[];let aft='';
+ for(const f of T[r.t].f){const v=d[f.k];if(f.t==='rows'){if(v?.length)aft+=`<h3>${f.l}</h3><div class="scroll"><table><tr><th>#</th>${f.c.map(c=>`<th>${c.l}</th>`).join('')}</tr>${v.map((x,i)=>`<tr><td>${i+1}</td>${f.c.map(c=>`<td>${esc(x[c.k])}</td>`).join('')}</tr>`).join('')}</table></div>${r.t==='log'&&f.k==='men'?`<p>合計 ${v.reduce((t,x)=>t+(+x.q||0),0)} 人</p>`:''}`}
+  else if(f.t==='photo'){if(v?.length)aft+=`<h3>${f.l}</h3><div class="pg phs">${v.map((x,i)=>`<figure><img src="${x.s}" alt=""><figcaption class="mut">${i+1}. ${esc(x.c)}</figcaption></figure>`).join('')}</div>`}
+  else if(f.t==='prog'){if(p&&v)aft+=`<h3>${f.l}</h3><table><tr><th>工項</th><th>各段完成度</th><th>工項完成</th></tr>${progTable(p,v)}<tr><th colspan="2">整體完成度（依權重）</th><th class="n">${fmt(projPct(p,v))}%</th></tr></table>`}
+  else if(f.t==='w3')aft+=`<h3>三週工作進度表</h3>${gantt(d)}`;else if(f.t==='wk')big.push([f.l,wkInfo(r)]);
+  else if(f.t==='geo'){if(v)sm.push([f.l,`${v.lat.toFixed(6)}, ${v.lng.toFixed(6)}`])}
+  else if(f.t==='check')sm.push([f.l,v?'☑ 是':'☐ 否']);else if(f.t==='tpl')sm.push([f.l,v]);else(f.t==='area'?big:sm).push([f.l,v])}
+ let t='';for(let i=0;i<sm.length;i+=2)t+=`<tr><th>${sm[i][0]}</th><td>${esc(sm[i][1])}</td>${sm[i+1]?`<th>${sm[i+1][0]}</th><td>${esc(sm[i+1][1])}</td>`:'<th></th><td></td>'}</tr>`;
+ const sgn=r.sign;return`<div class="scroll"><table class="f">${t}${big.filter(x=>x[1]).map(x=>`<tr><th>${x[0]}</th><td colspan="3" style="white-space:pre-line">${esc(x[1])}</td></tr>`).join('')}</table></div>${aft}${T[r.t].sign?`<div class="sig"><div><b>填報</b>　${esc(r.by)}${r.subAt?`<br>送出 ${tm(r.subAt)}`:''}</div><div><b>主管簽核</b>　${sgn?`${esc(sgn.title||'')} ${esc(sgn.by)}　${sgn.ok?'核准':'退回'}　${tm(sgn.at)}${sgn.note?`<br>意見：${esc(sgn.note)}`:''}${sgn.sig?`<img src="${sgn.sig}" alt="簽名">`:''}`:'尚未簽核'}</div></div>`:''}`}
+async function doPrint(r){$('#print').innerHTML=`<div class="${T[r.t].land?'land':''}">${head(T[r.t].n)}${body(r)}</div>`;await Promise.all([...$('#print').querySelectorAll('img')].map(i=>i.decode().catch(()=>0)));print()}
+
+/* ---------- 照片、簽名、定位 ---------- */
+const shrink=(file,max)=>new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image;i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.7))};i.onerror=()=>{URL.revokeObjectURL(u);no()};i.src=u});
+function sigPad(c,cb){const g=c.getContext('2d');let on=0;const pt=e=>{const b=c.getBoundingClientRect();return[(e.clientX-b.left)*c.width/b.width,(e.clientY-b.top)*c.height/b.height]};
+ c.onpointerdown=e=>{on=1;c.setPointerCapture(e.pointerId);g.lineWidth=5;g.lineCap=g.lineJoin='round';g.strokeStyle='#1d2a6b';g.beginPath();g.moveTo(...pt(e))};c.onpointermove=e=>{if(on){g.lineTo(...pt(e));g.stroke()}};c.onpointerup=c.onpointercancel=()=>{if(on){on=0;cb(c.toDataURL())}}}
+
+/* ---------- 路由 ---------- */
+let cur=null,timer=null,dirty=false,view='';
+async function flush(){clearTimeout(timer);if(!dirty||!cur)return;dirty=false;await save(cur);const e=$('#sv');if(e)e.textContent='已自動儲存 '+new Date().toTimeString().slice(0,5)}
+function touch(){dirty=true;clearTimeout(timer);timer=setTimeout(flush,500)}
+addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();else sync()});
+async function route(){await flush();const[a,b,c]=location.hash.slice(1).split('/');cur=null;view=a||'';scrollTo(0,0);bell();
+ if(!MGR&&(!S.me||!P(S.p))&&a!=='set')return setup();
+ const R=MGR?{'':mHome,q:queue,p:()=>mProj(b,c),r:()=>mView(b),sum,pm,pe:()=>pEdit(b),set}:{'':eHome,m:()=>eList(b),n:()=>eNew(b),r:()=>eForm(b),set,setup};
+ (R[a]||R[''])();$('#ft').textContent=`${S.co||'新舜營造有限公司'}｜${MGR?'管理版':'工程師版'}${[...ALL.values()].some(o=>o.demo)?'｜目前含範例資料':''}`}
+addEventListener('hashchange',route);
+function bell(){const e=$('#bell b')||$('#bell').appendChild(document.createElement('b'));let n=MGR?pending().length:recs(S.p).filter(r=>r.by===S.me&&r.st==='退回').length+recs(S.p,'rem').filter(r=>!r.d.ok&&r.d.due&&r.d.due<=today()).length;e.textContent=n;e.hidden=!n;document.title=(n?`(${n}) `:'')+'新舜營造｜'+(MGR?'管理版':'工程師版')}
+
+/* ========== 管理版 ========== */
+function mHome(){const ps=projs(),pd=pending(),D=today(),sent=ps.filter(p=>OK(todayLog(p)||{})).length,od=ps.reduce((t,p)=>t+overdue(p.id),0);
+ const sec=(t,en,ty)=>{const a=ps.filter(p=>p.type===ty);return`<div class="band">${t}<small>${en}</small></div><div class="pjs">${a.map(pcard).join('')||'<p class="mut">尚無專案</p>'}</div>`};
+ app.innerHTML=`<h1>${esc(S.title||'')} <b>${esc(S.me||'')}</b> 工作台</h1><p class="mut" style="margin-top:-6px">${D}　${['日','一','二','三','四','五','六'][new Date().getDay()]}</p>
+ <div class="kpi"><a href="#q" class="${pd.length?'hot':''}"><b>${pd.length}</b>待我簽核</a><a href="#sum"><b>${sent}/${ps.length}</b>今日日誌已送出</a><a href="#sum"><b>${ps.length?fmt(ps.reduce((t,p)=>t+stat(p).all,0)/ps.length):0}%</b>平均完成度</a><a href="#sum" class="${od?'hot':''}"><b>${od}</b>逾期事項</a></div>
+ ${pd.length?`<div class="note"><b>有 ${pd.length} 份文件等待您簽核</b>　<a href="#q">前往簽核 →</a></div>`:''}
+ <div class="card"><h2>今日回報燈號</h2><div class="scroll"><table class="wide"><tr><th>專案</th><th>工程師</th><th>今日日誌</th><th>待簽核</th><th class="n">今日進度</th><th class="n">整體</th></tr>${ps.map(p=>{const s=stat(p),n=pd.filter(r=>r.p===p.id).length;return`<tr><td><a href="#p/${p.id}">${esc(p.n)}</a></td><td>${esc(p.eng)}</td><td>${dot(stOf(todayLog(p)))}</td><td>${n?`<a href="#q">${n} 份</a>`:'—'}</td><td class="n">${sg(s.day)}%</td><td class="n">${fmt(s.all)}%</td></tr>`}).join('')}</table></div></div>
+ ${sec('新建工程','NEW CONSTRUCTION','new')}${sec('維修工程','REPAIR & MAINTENANCE','repair')}
+ <h2 style="margin-top:30px">管理工具</h2><div class="mods"><a href="#q">待簽核<span>${pd.length} 份</span></a><a href="#sum">進度總表</a><a href="#pm">專案管理<span>${ps.length} 件</span></a><a href="#set">設定與存檔</a></div>`}
+function queue(){const pd=pending().sort((a,b)=>(a.subAt||a.upd)-(b.subAt||b.upd)),rt=recs().filter(r=>r.st==='退回');
+ app.innerHTML=`<p class="crumb"><a href="#">工作台</a></p><h1>待<b>簽核</b></h1>${pd.length?pd.map(r=>item(r,1).replace('</a>',`<span class="mut">${r.subAt?'送出 '+tm(r.subAt):''}</span></a>`)).join(''):'<p>目前沒有待簽核的文件。</p>'}${rt.length?`<h2>已退回、等待工程師修正（${rt.length}）</h2>${rt.map(r=>item(r,1)).join('')}`:''}`}
+function mProj(id,t){const p=P(id);if(!p)return mHome();const s=stat(p),lg=todayLog(p),TY=t&&T[t]?t:'log',rs=recs(id,TY);
+ app.innerHTML=`<p class="crumb"><a href="#">工作台</a> ／ ${p.type==='new'?'新建工程':'維修工程'}</p><h1><b>${esc(p.n)}</b></h1><p class="mut" style="margin-top:-6px">${esc([p.owner,p.amt,p.start&&p.start+'～'+p.end,'工程師 '+(p.eng||'')].filter(Boolean).join('｜'))}</p>
+ <div class="kpi"><div><b>${fmt(s.all)}%</b>整體完成度</div><div class="${s.day>0?'up':''}"><b>${sg(s.day)}%</b>今日進度</div><div class="${s.week>0?'up':''}"><b>${sg(s.week)}%</b>本週進度</div><div class="${s.diff!=null&&s.diff<-3?'hot':''}"><b>${s.plan==null?'—':fmt(s.plan)+'%'}</b>預定進度${s.diff!=null?`（${s.diff<0?'落後':'超前'} ${fmt(Math.abs(s.diff))}%）`:''}</div></div>
+ <div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h2 style="margin:0">工程進度帶狀圖</h2><span>今日日誌 ${dot(stOf(lg))}</span></div>${pbar(s.all,s.plan)}<p class="mut" style="margin:0 0 10px">橘色條為實際完成度，黑色刻度為預定進度（依工期直線估算）。進度以工程師已送出的日誌計算。</p>${strip(p,{st:s})}
+ <div class="scroll" style="margin-top:12px"><table><tr><th>工項</th><th class="n">權重</th><th class="n">完成度</th><th class="n">貢獻整體</th></tr>${(p.items||[]).map(x=>{const v=itemPct(x,s.cur[x.k]);return`<tr><td>${esc(x.k)} ${esc(x.n)}</td><td class="n">${esc(x.w)}%</td><td class="n">${fmt(v,0)}%</td><td class="n">${fmt(v*x.w/100)}%</td></tr>`}).join('')}</table></div></div>
+ <div class="tabs">${ORD.filter(k=>k!=='rem').map(k=>{const n=recs(id,k).filter(r=>r.st==='待簽核').length;return`<a href="#p/${id}/${k}" class="${k===TY?'on':''}">${T[k].n}${n?`<span class="tag mid">${n}</span>`:''}</a>`}).join('')}</div>
+ ${rs.length?rs.slice(0,60).map(r=>item(r)).join(''):'<p class="mut">尚無資料。</p>'}`}
+function mView(id){const r=P(id);if(!r||r.kind!=='rec')return mHome();const p=P(r.p),can=T[r.t].sign&&r.st==='待簽核';
+ app.innerHTML=`<p class="crumb"><a href="#">工作台</a> ／ <a href="#p/${r.p}/${r.t}">${esc(p?.n)}</a></p><h1>${T[r.t].n}　<span style="font-size:18px">${T[r.t].sign?dot(stOf(r)):''}</span></h1><div class="row"><button class="btn" data-a="print">列印／存 PDF</button>${T[r.t].sign&&r.st!=='待簽核'&&r.st!=='草稿'?'<button class="btn d" data-a="unsign">撤銷簽核</button>':''}</div>
+ ${can?`<div class="card" style="border:2px solid var(--org)"><h2>簽核</h2><label>簽核意見（退回時必填）<textarea id="snote" rows="3"></textarea></label><p class="mut" style="margin:10px 0 4px">手寫簽名（選填）</p><canvas class="sg" id="ssg" width="840" height="280" aria-label="手寫簽名"></canvas><div class="row" style="margin-top:12px"><button class="btn ok big" data-a="approve">核准</button><button class="btn d big" data-a="reject">退回修正</button></div></div>`:''}
+ <div class="card">${body(r)}</div>`;
+ app.dataset.sig='';if(can)sigPad($('#ssg'),u=>app.dataset.sig=u);cur=null}
+function sum(){const ps=projs(),D=today();const vend={};for(const r of recs(null,'defect')){const v=r.d.vendor||'未指定';vend[v]??=[0,0];vend[v][0]++;if(r.d.st2!=='已結案')vend[v][1]++}
+ app.innerHTML=`<p class="crumb"><a href="#">工作台</a></p><h1>進度<b>總表</b></h1><div class="card"><div class="scroll"><table class="wide"><tr><th>專案</th><th class="n">整體</th><th class="n">預定</th><th class="n">差異</th><th class="n">今日</th><th class="n">本週</th><th>今日日誌</th><th class="n">待簽</th><th class="n">未結缺失</th><th class="n">逾期</th></tr>${ps.map(p=>{const s=stat(p);return`<tr><td><a href="#p/${p.id}">${esc(p.n)}</a></td><td class="n"><b>${fmt(s.all)}%</b></td><td class="n">${s.plan==null?'—':fmt(s.plan)+'%'}</td><td class="n" style="color:${s.diff!=null&&s.diff<-3?'var(--bad)':'inherit'}">${s.diff==null?'—':sg(s.diff)+'%'}</td><td class="n">${sg(s.day)}%</td><td class="n">${sg(s.week)}%</td><td>${dot(stOf(todayLog(p)))}</td><td class="n">${pending().filter(r=>r.p===p.id).length}</td><td class="n">${recs(p.id,'defect').filter(r=>r.d.st2!=='已結案').length}</td><td class="n">${overdue(p.id)}</td></tr>`}).join('')}</table></div></div>
+ <div class="card"><h2>缺失依廠商統計</h2><div class="scroll"><table><tr><th>廠商</th><th class="n">缺失件數</th><th class="n">未結案</th><th class="n">結案率</th></tr>${Object.entries(vend).sort((a,b)=>b[1][1]-a[1][1]).map(([v,[n,o]])=>`<tr><td>${esc(v)}</td><td class="n">${n}</td><td class="n">${o}</td><td class="n">${fmt((n-o)/n*100,0)}%</td></tr>`).join('')||'<tr><td colspan="4">尚無缺失</td></tr>'}</table></div></div>`}
+function pm(){app.innerHTML=`<p class="crumb"><a href="#">工作台</a></p><h1>專案<b>管理</b></h1><div class="row"><button class="btn p" data-go="pe/new">新增專案</button></div><p class="mut">在這裡設定專案與重要事項（工項、權重、分段）。工程師的日誌會依這裡的設定回報完成度。</p>${projs().map(p=>`<a class="item" href="#pe/${p.id}"><div><b>${esc(p.n)}</b><small>${p.type==='new'?'新建':'維修'}｜工程師 ${esc(p.eng)}｜${(p.items||[]).map(x=>x.k+' '+x.n).join('、')}</small></div><span class="tag">編輯</span></a>`).join('')}`}
+function pEdit(id){const p=id==='new'?{type:'new',items:[{k:'A',n:'',w:100,secs:['第1段','第2段','第3段']}]}:P(id);if(!p)return pm();const f=(l,k,t='text')=>`<label>${l}<input id="pf_${k}" type="${t}" value="${esc(p[k])}"></label>`;
+ app.innerHTML=`<p class="crumb"><a href="#pm">專案管理</a></p><h1>${id==='new'?'新增':'編輯'}<b>專案</b></h1><div class="card"><div class="grid"><label class="w">工程名稱<input id="pf_n" value="${esc(p.n)}"></label><label>類別<select id="pf_type"><option value="new"${p.type==='new'?' selected':''}>新建工程</option><option value="repair"${p.type==='repair'?' selected':''}>維修工程</option></select></label>${f('負責工程師','eng')}${f('業主','owner')}${f('契約金額','amt')}${f('開工日','start','date')}${f('預定完工日','end','date')}</div></div>
+ <div class="card"><h2>重要事項（工項）</h2><p class="mut">權重合計應為 100%。分段用逗號分開，例如「1+200~1+300, 1+300~1+400」或「東側, 西側」。</p><div class="rows" id="pis">${(p.items||[]).map(it=>pi(it)).join('')}</div><button class="btn" style="margin-top:8px" data-a="pia">新增工項</button><p id="wsum" class="mut"></p></div>
+ <div class="row"><button class="btn p big" data-a="psave" data-id="${id}">儲存專案</button>${id!=='new'?`<button class="btn d" data-a="pdel" data-id="${id}">刪除專案</button>`:''}</div>`;wsum()}
+const pi=it=>`<div class="r" style="--n:4"><label>代號<input class="pk" value="${esc(it.k)}"></label><label>工項名稱<input class="pn" value="${esc(it.n)}"></label><label>權重 %<input class="pw" type="number" step="any" value="${esc(it.w)}"></label><label>分段<input class="ps" value="${esc((it.secs||[]).join(', '))}"></label><button class="x" data-a="pix" aria-label="刪除工項">×</button></div>`;
+function wsum(){const e=$('#wsum');if(!e)return;const s=[...document.querySelectorAll('.pw')].reduce((t,x)=>t+(+x.value||0),0);e.innerHTML=`權重合計 <b style="color:${Math.abs(s-100)<.01?'var(--ok)':'var(--bad)'}">${fmt(s)}%</b>`}
+
+/* ========== 工程師版 ========== */
+function setup(){const ps=projs();app.innerHTML=`<h1>歡迎使用 <b>工程師版</b></h1><div class="card"><p>請先設定您的身分與負責專案，之後每天打開就會直接進入這個專案。</p><div class="grid"><label>您的姓名<input id="su_me" value="${esc(S.me)}" placeholder="例：陳工程師"></label><label>負責專案<select id="su_p">${ps.map(p=>`<option value="${p.id}"${p.id===S.p?' selected':''}>${esc(p.n)}</option>`).join('')}</select></label></div>${ps.length?'':'<p class="warn">還沒有專案。請主管在管理版建立專案後同步，或到「設定」輸入同步網址。</p>'}<div class="row" style="margin-top:14px"><button class="btn p big" data-a="sudo">開始使用</button></div></div>`}
+function eHome(){const p=P(S.p),s=stat(p),lg=todayLog(p),ls=stOf(lg),rt=recs(p.id).filter(r=>r.st==='退回'),rem=recs(p.id,'rem').filter(r=>!r.d.ok).sort((a,b)=>(a.d.due||'9').localeCompare(b.d.due||'9')),D=today(),h=new Date().getHours();
+ app.innerHTML=`<p class="crumb">${esc(S.me)}　<a href="#setup">切換身分／專案</a></p><h1><b>${esc(p.n)}</b></h1>
+ <div class="card" style="border:2px solid ${ls==='已簽核'?'#22a35a':ls==='待簽核'?'#f0a400':ls==='退回'?'#d93025':'var(--org)'}"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><b style="font-size:19px">今日日誌</b>　${dot(ls)}<div class="mut">${ls==='未填'?(h>=17?'下班前請記得填寫並送出':'記錄今天的施工與重要事項完成度'):ls==='草稿'?'已填寫但尚未送出，主管還看不到進度':ls==='待簽核'?'已送出，等待主管簽核':ls==='已簽核'?`主管已簽核 ${lg.sign?tm(lg.sign.at):''}`:'被主管退回，請修正後重新送出'}</div></div><a class="btn p big" href="${lg?'#r/'+lg.id:'#n/log'}">${lg?'打開今日日誌':'填寫今日日誌'}</a></div></div>
+ ${rt.map(r=>`<div class="bad-note"><b>退回修正：</b><a href="#r/${r.id}">${esc(ttl(r))}（${esc(rdate(r))}）</a><br>${esc(r.sign?.note)}</div>`).join('')}
+ ${rem.filter(r=>r.d.due&&r.d.due<=addD(D,2)).map(r=>`<div class="note"><b>${r.d.due<D?'逾期':r.d.due===D?'今天':'即將到期'}：</b><a href="#r/${r.id}">${esc(r.d.title)}</a>　${esc(r.d.due)} ${esc(r.d.tm)}</div>`).join('')}
+ <div class="kpi"><div><b>${fmt(s.all)}%</b>整體完成度</div><div class="${s.day>0?'up':''}"><b>${sg(s.day)}%</b>今日</div><div class="${s.week>0?'up':''}"><b>${sg(s.week)}%</b>本週</div><div><b>${s.plan==null?'—':fmt(s.plan)+'%'}</b>預定</div></div>
+ <div class="card">${strip(p,{st:s})}</div>
+ <div class="mods">${ORD.map(k=>{const a=recs(p.id,k),w=a.filter(r=>r.st==='待簽核').length,x=a.filter(r=>r.st==='退回').length;return`<a href="#m/${k}">${T[k].n}<span>${x?dot('退回',0):w?dot('待簽核',0):''}${a.length} 筆</span></a>`}).join('')}</div>`}
+function eList(t){if(!T[t])return eHome();const p=P(S.p),a=recs(p.id,t);app.innerHTML=`<p class="crumb"><a href="#">${esc(p.n)}</a></p><h1>${T[t].n}</h1><div class="row"><a class="btn p" href="#n/${t}">新增</a></div>${a.map(r=>item(r)).join('')||'<p class="mut">尚無資料，按「新增」建立。</p>'}`}
+function eNew(t){if(!T[t])return eHome();const p=P(S.p),D=today();if(t==='log'){const e=todayLog(p);if(e){location.replace('#r/'+e.id);return}}
+ const d={date:D};if(t==='log'){d.prog=JSON.parse(JSON.stringify(progOf(p,D)));for(const x of p.items)d.prog[x.k]??=x.secs.map(()=>0)}
+ if(t==='week'||t==='w3'){d.ws=mon(D);delete d.date}if(t==='w3'){const l=recs(p.id,'w3')[0];d.it=l?JSON.parse(JSON.stringify(l.d.it||[])):[{}]}if(t==='rem'){delete d.date;d.due=addD(D,1)}if(t==='defect')d.st2='待改善';if(t==='meet')d.loc='工務所會議室';
+ cur={id:uid(),kind:'rec',p:p.id,t,by:S.me,st:T[t].sign?'草稿':undefined,d,upd:0};eForm(null,1)}
+function inp(f,v,pth){const a=`data-p="${pth}" aria-label="${esc(f.l)}"`;if(f.t==='select')return`<select ${a}><option value="">請選擇</option>${f.o.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select>`;if(f.t==='area')return`<textarea ${a}>${esc(v)}</textarea>`;return`<input type="${f.t}" ${f.t==='number'?'step="any" inputmode="decimal"':''} value="${esc(v)}" ${a}>`}
+function progW(){const p=P(cur.p),pr=cur.d.prog||{},base=progOf(p,cur.d.date,1);return`<div class="w prog"><b>${'重要事項完成度'}</b><p class="mut" style="margin:2px 0 8px">點一下各段切換 0 → 50% → 100%。綠框為今天有變動的段落，送出後主管畫面會立即更新。</p><div class="strip">${p.items.map(x=>{const a=pr[x.k]||[],b=base[x.k]||[];return`<div class="ln"><div class="lh"><b>${esc(x.k)} ${esc(x.n)}</b><span>${fmt(itemPct(x,a),0)}%</span></div><div class="segs">${x.secs.map((z,j)=>{const v=+a[j]||0;return`<button type="button" class="s${v}${(+b[j]||0)!==v?' chg':''}" data-a="pg" data-k="${esc(x.k)}" data-j="${j}" aria-label="${esc(x.k+' '+z)} 目前 ${v}%">${esc(z)}<b>${v}%</b></button>`}).join('')}</div></div>`}).join('')}</div><p style="margin:10px 0 0">整體完成度 <b>${fmt(projPct(p,pr))}%</b>（今日 ${sg(projPct(p,pr)-projPct(p,base))}%）</p></div>`}
+function field(f){const d=cur.d,v=d[f.k];switch(f.t){
+ case'rows':return`<div class="w"><b>${f.l}</b><div class="rows">${(v||[]).map((r,i)=>`<div class="r" style="--n:${f.c.length}">${f.c.map(c=>`<label>${c.l}${inp(c,r[c.k],`${f.k}.${i}.${c.k}`)}</label>`).join('')}<button class="x" data-a="rd" data-k="${f.k}" data-i="${i}" aria-label="刪除這一列">×</button></div>`).join('')}</div><button class="btn" style="margin-top:8px" data-a="ra" data-k="${f.k}">新增一列</button></div>`;
+ case'photo':return`<div class="w"><b>${f.l}</b><br><label class="btn" style="margin-top:6px;font-size:16px">拍照或選擇照片<input type="file" accept="image/*" multiple hidden data-ph="${f.k}"></label><div class="phs">${(v||[]).map((x,i)=>`<figure><img src="${x.s}" alt="${esc(x.c||f.l)}"><button class="x" data-a="rd" data-k="${f.k}" data-i="${i}" aria-label="刪除照片">×</button><input placeholder="照片說明" aria-label="照片說明" value="${esc(x.c)}" data-p="${f.k}.${i}.c"></figure>`).join('')}</div></div>`;
+ case'tpl':return`<label>${f.l}<select data-a2="tpl"><option value="">請選擇檢查表</option>${TP.map(t=>`<option${t.n===v?' selected':''}>${esc(t.n)}</option>`).join('')}</select></label>`;
+ case'prog':return progW();case'w3':return`<div class="w" id="w3g">${gantt(d)}</div>`;
+ case'wk':return`<div class="w note" id="wkx">${wkInfo(cur)}　<button class="btn" data-a="wkfill">帶入本週日誌摘要</button></div>`;
+ case'geo':return`<div><b>${f.l}</b><br><button class="btn" data-a="geo">${v?'重新定位':'取得目前位置'}</button> ${v?`<a href="https://www.google.com/maps?q=${v.lat},${v.lng}" target="_blank" rel="noopener">${v.lat.toFixed(5)}, ${v.lng.toFixed(5)}（地圖）</a>`:''}</div>`;
+ case'check':return`<label class="chk"><input type="checkbox" data-p="${f.k}"${v?' checked':''}>${f.l}</label>`;
+ default:return`<label${f.t==='area'?' class="w"':''}>${f.l}${inp(f,v,f.k)}</label>`}}
+function eForm(id,fresh){if(!fresh){cur=P(id);if(!cur||cur.kind!=='rec'||cur.del)return eHome()}const r=cur,t=T[r.t],lock=t.sign&&OK(r),p=P(r.p);
+ const hd=`<p class="crumb"><a href="#">${esc(p?.n)}</a> ／ <a href="#m/${r.t}">${t.n}</a></p><h1>${t.n}　<span style="font-size:18px">${t.sign?dot(stOf(r)):''}</span></h1>`;
+ if(lock){app.innerHTML=hd+`<div class="row"><button class="btn" data-a="print">列印／存 PDF</button>${r.st==='待簽核'?'<button class="btn" data-a="recall">撤回修改</button>':''}</div>${r.st==='已簽核'?`<div class="note" style="border-color:#22a35a;background:#eef8f1">主管 ${esc(r.sign?.by)} 已於 ${tm(r.sign?.at)} 簽核${r.sign?.note?'：'+esc(r.sign.note):''}</div>`:'<div class="note">已送出，等待主管簽核。簽核前可按「撤回修改」。</div>'}<div class="card">${body(r)}</div>`;cur=null;return}
+ app.innerHTML=hd+`${r.st==='退回'?`<div class="bad-note"><b>主管退回：</b>${esc(r.sign?.note)}</div>`:''}<div class="row">${t.sign?'<button class="btn ok big" data-a="submit">送出主管簽核</button>':''}<button class="btn" data-a="print">列印／存 PDF</button><button class="btn d" data-a="del">刪除</button><span class="mut" id="sv">${r.upd?'已儲存':'填寫後自動儲存'}</span></div>
+ <div class="card"><div class="grid">${t.f.map(field).join('')}</div></div>${t.sign?'<div class="row"><button class="btn ok big" data-a="submit">送出主管簽核</button></div>':''}`}
+
+/* ---------- 事件 ---------- */
+app.addEventListener('input',e=>{const p=e.target.dataset.p;if(e.target.classList.contains('pw'))wsum();if(!p||!cur)return;const a=p.split('.'),v=e.target.type==='checkbox'?e.target.checked:e.target.value;let o=cur.d;while(a.length>1)o=o[a.shift()];o[a[0]]=v;
+ if(cur.t==='w3'&&/^(ws|it)/.test(p))$('#w3g').innerHTML=gantt(cur.d);if(cur.t==='week'&&p==='ws'){const x=$('#wkx');if(x)x.firstChild.textContent=wkInfo(cur)+'　'}if(cur.t==='log'&&p==='date'){keep(()=>eForm(0,1))}touch()});
+app.addEventListener('change',async e=>{const t=e.target;if(!cur)return;const r=cur;
+ if(t.dataset.a2==='tpl'){const x=TP.find(x=>x.n===t.value);if((r.d.it||[]).some(i=>i.r||i.b)&&!confirm('更換檢查表會清除目前的查核結果，確定嗎？')){t.value=r.d.tpl||'';return}r.d.tpl=t.value;r.d.it=x?x.i.map(a=>({a})):[];touch();keep(()=>eForm(0,1))}
+ else if(t.dataset.ph){let bad=0;for(const f of t.files){try{(r.d[t.dataset.ph]??=[]).push({s:await shrink(f,1024),c:''})}catch{bad++}}if(bad)toast(bad+' 張圖片無法讀取');if(cur===r){touch();keep(()=>eForm(0,1))}}});
+function keep(f){const y=scrollY;f();scrollTo(0,y)}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-go],[data-a]');if(!b)return;if(b.dataset.go){location.hash=b.dataset.go;return}const a=b.dataset.a;
+ const R=()=>keep(()=>eForm(0,1));
+ if(a==='ra'){(cur.d[b.dataset.k]??=[]).push({});touch();R()}
+ else if(a==='rd'){cur.d[b.dataset.k].splice(+b.dataset.i,1);touch();R()}
+ else if(a==='pg'){const k=b.dataset.k,j=+b.dataset.j,x=cur.d.prog[k];x[j]=({0:50,50:100,100:0})[+x[j]||0];touch();R()}
+ else if(a==='geo'){if(!navigator.geolocation)return toast('此裝置無法定位');toast('定位中…');navigator.geolocation.getCurrentPosition(g=>{cur.d.geo={lat:g.coords.latitude,lng:g.coords.longitude,acc:g.coords.accuracy};touch();R()},()=>toast('無法取得位置，請確認已允許定位'),{enableHighAccuracy:true,timeout:15000})}
+ else if(a==='wkfill'){const s=cur.d.ws,e2=addD(s,6),L=recs(cur.p,'log').filter(r=>r.d.date>=s&&r.d.date<=e2).reverse();cur.d.done=L.map(r=>`${r.d.date.slice(5)} ${r.d.work||''}`).join('\n');touch();R()}
+ else if(a==='submit'){if(cur.t==='log'&&!(cur.d.work||'').trim())return toast('請填寫今日施工摘要');cur.st='待簽核';cur.subAt=Date.now();delete cur.sign;dirty=true;await flush();toast('已送出主管簽核');location.hash='#'}
+ else if(a==='recall'){const r=P(location.hash.split('/')[1]);if(r&&r.st==='待簽核'){r.st='草稿';await save(r);route()}}
+ else if(a==='print'){await flush();const r=cur||P(location.hash.split('/')[1]);if(r)doPrint(r)}
+ else if(a==='del'){if(!confirm('刪除後無法復原，確定刪除嗎？'))return;const c=cur;clearTimeout(timer);dirty=false;cur=null;if(c.upd){c.del=1;c.d={};await save(c)}location.hash='m/'+c.t}
+ else if(a==='approve'||a==='reject'){const r=P(location.hash.split('/')[1]),note=$('#snote').value.trim();if(a==='reject'&&!note)return toast('退回時請填寫意見');r.st=a==='approve'?'已簽核':'退回';r.sign={by:S.me,title:S.title,at:Date.now(),note,ok:a==='approve',sig:app.dataset.sig||''};await save(r);toast(a==='approve'?'已核准':'已退回給工程師');const n=pending().sort((x,y)=>(x.subAt||0)-(y.subAt||0))[0];location.hash=n?'r/'+n.id:'q'}
+ else if(a==='unsign'){if(!confirm('撤銷後文件會回到「待簽核」，確定嗎？'))return;const r=P(location.hash.split('/')[1]);r.st='待簽核';delete r.sign;await save(r);route()}
+ else if(a==='pia'){$('#pis').insertAdjacentHTML('beforeend',pi({k:String.fromCharCode(65+document.querySelectorAll('#pis .r').length),n:'',w:0,secs:['第1段','第2段']}));wsum()}
+ else if(a==='pix'){b.closest('.r').remove();wsum()}
+ else if(a==='psave'){const g=k=>$('#pf_'+k).value.trim(),n=g('n');if(!n)return toast('請填寫工程名稱');const items=[...document.querySelectorAll('#pis .r')].map(x=>({k:x.querySelector('.pk').value.trim(),n:x.querySelector('.pn').value.trim(),w:+x.querySelector('.pw').value||0,secs:x.querySelector('.ps').value.split(/[,，、]/).map(s=>s.trim()).filter(Boolean)})).filter(x=>x.k&&x.n&&x.secs.length);if(!items.length)return toast('請至少設定一個工項與分段');if(new Set(items.map(x=>x.k)).size<items.length)return toast('工項代號不可重複');
+  const id=b.dataset.id,p=id==='new'?{id:'p'+uid(),kind:'proj'}:P(id);Object.assign(p,{n,type:g('type'),eng:g('eng'),owner:g('owner'),amt:g('amt'),start:g('start'),end:g('end'),items});delete p.demo;await save(p);toast('專案已儲存');location.hash='p/'+p.id}
+ else if(a==='pdel'){if(!confirm('刪除專案後，工程師將無法再回報此專案（已有紀錄仍保留）。確定刪除嗎？'))return;const p=P(b.dataset.id);p.del=1;await save(p);location.hash='pm'}
+ else if(a==='sudo'){const me=$('#su_me').value.trim(),p=$('#su_p')?.value;if(!me||!p)return toast('請填寫姓名並選擇專案');S.me=me;S.p=p;await putSet();location.hash='';route()}
+ else if(SA[a])SA[a](b)});
+
+/* ---------- 設定、存檔、同步 ---------- */
+async function estimate(){try{const e=await navigator.storage.estimate();return`已使用 ${fmt(e.usage/1048576)} MB／可用約 ${fmt(e.quota/1048576,0)} MB`}catch{return'無法取得'}}
+async function set(){const sy=S.sync||{},n=[...ALL.values()].filter(o=>o.kind==='rec'&&!o.del).length,dem=[...ALL.values()].filter(o=>o.demo).length;
+ app.innerHTML=`<p class="crumb"><a href="#">回首頁</a></p><h1>設定<b>與存檔</b></h1>
+ <div class="card"><h2>使用者</h2><div class="grid"><label>姓名<input id="st_me" value="${esc(S.me)}"></label>${MGR?`<label>職稱<select id="st_title">${['工務協理','副總經理','總經理','工務經理'].map(x=>`<option${x===S.title?' selected':''}>${x}</option>`).join('')}</select></label>`:`<label>負責專案<select id="st_p">${projs().map(p=>`<option value="${p.id}"${p.id===S.p?' selected':''}>${esc(p.n)}</option>`).join('')}</select></label>`}<label class="w">公司名稱（列印抬頭）<input id="st_co" value="${esc(S.co||'新舜營造有限公司')}"></label></div><button class="btn p" style="margin-top:12px" data-a="sset">儲存</button></div>
+ <div class="card"><h2>雲端同步（跨裝置回報）</h2><p class="mut">輸入公司 Google Apps Script 中繼的網址與同步密碼後，工程師送出的資料會傳給主管的手機與電腦。未設定時只在這台裝置使用；同一台裝置同時開啟兩個版本會直接連動。</p><div class="grid"><label class="w">同步網址<input id="sy_url" value="${esc(sy.url)}" placeholder="https://script.google.com/macros/s/…/exec"></label><label>同步密碼<input id="sy_key" type="password" autocomplete="off" value="${esc(sy.key)}"></label></div><div class="row" style="margin-top:12px"><button class="btn p" data-a="ssync">儲存並同步</button>${sy.url?'<button class="btn d" data-a="sunsync">停用同步</button>':''}</div><p class="mut">${sy.at?'上次同步 '+tm(sy.at):'尚未同步'}${sy.err?'｜錯誤：'+esc(sy.err):''}</p></div>
+ <div class="card"><h2>提醒通知</h2><p class="mut">開啟後，${MGR?'有新文件送簽時':'文件被簽核或退回、提醒事項到期時'}會跳出通知（需平台開著或在背景執行）。</p><button class="btn" data-a="snoti">${typeof Notification!=='undefined'&&Notification.permission==='granted'?'通知已開啟':'開啟通知'}</button></div>
+ <div class="card"><h2>長期存檔（電腦）</h2><p class="mut">用電腦的 Chrome 或 Edge，選一個資料夾（例如公司 NAS 或「文件」裡的「新舜營造平台存檔」），平台會依月份寫入存檔檔案，可長期保存。手機或其他瀏覽器會改成下載檔案。</p><div class="row"><button class="btn p" data-a="arch">${S.dir?'立即存檔到：'+esc(S.dir.name):'選擇資料夾並存檔'}</button>${S.dir?'<button class="btn" data-a="archx">更換資料夾</button>':''}<label class="btn">讀取存檔<input type="file" accept=".json" multiple hidden id="impf"></label></div><p class="mut">${S.archAt?'上次存檔 '+tm(S.archAt):'尚未存檔'}</p></div>
+ <div class="card"><h2>手機空間</h2><p class="mut" id="est">計算中…</p><p class="mut">本機共 ${n} 筆紀錄。手機建議只保留近期資料；舊資料確認已同步或存檔後，可從手機清除（雲端與電腦存檔不受影響）。</p><div class="grid"><label>保留天數<select id="keep">${[30,60,90,180].map(x=>`<option${x==(S.keep||60)?' selected':''}>${x}</option>`).join('')}</select></label></div><div class="row" style="margin-top:12px"><button class="btn" data-a="prune">清除手機上的舊資料</button></div></div>
+ <div class="card"><h2>範例資料</h2><p class="mut">範例共 ${dem} 筆，人名與工程皆為虛構，只存在這台裝置，不會同步。正式使用前請清除。</p><div class="row"><button class="btn" data-a="demo">重新載入範例</button><button class="btn d" data-a="demox">清除範例資料</button></div></div>
+ <div class="card"><h2>全部清除</h2><p class="mut">遺失或交還裝置前使用。會刪除這台裝置上的所有資料與設定。</p><button class="btn d" data-a="wipe">清除這台裝置的全部資料</button></div>`;
+ estimate().then(t=>{const e=$('#est');if(e)e.textContent=t});$('#impf').onchange=e=>importFiles(e.target.files)}
+const SA={
+ sset:async()=>{S.me=$('#st_me').value.trim();S.co=$('#st_co').value.trim();if(MGR)S.title=$('#st_title').value;else S.p=$('#st_p').value;await putSet();toast('已儲存');route()},
+ ssync:async()=>{const u=$('#sy_url').value.trim(),k=$('#sy_key').value;if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(u))return toast('網址應以 https://script.google.com/ 開頭');S.sync={...(S.sync||{}),url:u,key:k,err:''};if(S.sync.url!==u)S.sync.last=0;await putSet();await sync(1);set()},
+ sunsync:async()=>{if(!confirm('停用後將不再與其他裝置同步，確定嗎？'))return;S.sync={};await putSet();set()},
+ snoti:async()=>{if(typeof Notification==='undefined')return toast('此瀏覽器不支援通知；iPhone 需先加入主畫面');const r=await Notification.requestPermission();toast(r==='granted'?'通知已開啟':'未允許通知');set()},
+ arch:b=>archive(),archx:async()=>{S.dir=null;await putSet();archive()},
+ prune:async()=>{S.keep=+$('#keep').value;await putSet();const lim=addD(today(),-S.keep),c=[...ALL.values()].filter(o=>o.kind==='rec'&&!o.dirty&&rdate(o)&&rdate(o)<lim&&(!T[o.t]?.sign||o.st==='已簽核'||o.del)&&!(o.t==='rem'&&!o.d.ok));if(!c.length)return toast('沒有可清除的舊資料');
+  const safe=S.sync?.url||(S.archAt&&c.every(o=>o.upd<=S.archAt));if(!confirm(`將從這台裝置清除 ${c.length} 筆 ${lim} 以前已簽核的資料。${safe?'這些資料已同步或存檔。':'⚠ 尚未同步或存檔，清除後無法找回！'}確定清除嗎？`))return;for(const o of c){ALL.delete(o.id);await tx('readwrite',s=>s.delete(o.id))}toast(`已清除 ${c.length} 筆`);set()},
+ demo:async()=>{await clearDemo();await seed(1);toast('範例已載入');route()},
+ demox:async()=>{if(!confirm('確定清除全部範例資料嗎？'))return;await clearDemo();if(!MGR&&!P(S.p))S.p='';await putSet();toast('範例已清除');route()},
+ wipe:async()=>{if(!confirm('會刪除這台裝置上的所有資料（含未同步的資料），確定嗎？'))return;if(prompt('請輸入「清除」確認')!=='清除')return;db.close();indexedDB.deleteDatabase('xinshun-office');try{localStorage.clear()}catch{}location.replace(location.pathname)}};
+async function clearDemo(){for(const o of[...ALL.values()].filter(o=>o.demo)){ALL.delete(o.id);await tx('readwrite',s=>s.delete(o.id))}}
+function dump(filter){const o=[...ALL.values()].filter(x=>(x.kind==='proj'||x.kind==='rec')&&filter(x)).map(({dirty,...x})=>x);return JSON.stringify({app:'xinshun-office',v:1,at:new Date().toISOString(),items:o})}
+async function archive(){const months=[...new Set([...ALL.values()].filter(o=>o.kind==='rec'&&!o.del).map(o=>rdate(o).slice(0,7)).filter(Boolean))].sort();
+ const files=[['新舜存檔_專案設定.json',dump(o=>o.kind==='proj')],...months.map(m=>[`新舜存檔_${m}.json`,dump(o=>o.kind==='rec'&&rdate(o).slice(0,7)===m)])];
+ try{if(window.showDirectoryPicker){let h=S.dir;if(!h){h=await showDirectoryPicker({id:'xinshun',mode:'readwrite'});S.dir=h}if(await h.requestPermission({mode:'readwrite'})!=='granted')throw new Error('未允許寫入資料夾');for(const[n,t]of files){const w=await(await h.getFileHandle(n,{create:true})).createWritable();await w.write(t);await w.close()}S.archAt=Date.now();await putSet();toast(`已存檔 ${files.length} 個檔案到「${h.name}」`)}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([dump(()=>1)],{type:'application/json'}));a.download=`新舜存檔_全部_${today()}.json`;a.click();S.archAt=Date.now();await putSet();toast('已下載存檔檔案，請移到電腦或雲端硬碟保存')}}catch(e){if(e.name!=='AbortError')toast('存檔失敗：'+e.message)}if(view==='set')set()}
+async function importFiles(fs){let n=0;try{for(const f of fs){const j=JSON.parse(await f.text());if(j.app!=='xinshun-office'||!Array.isArray(j.items))throw 0;for(const o of j.items){if(!o||typeof o.id!=='string'||!['proj','rec'].includes(o.kind))continue;if(o.kind==='rec'&&!T[o.t])continue;const c=ALL.get(o.id);if(c&&c.upd>=o.upd)continue;clean(o);ALL.set(o.id,o);await tx('readwrite',s=>s.put(o));n++}}toast(`已讀入 ${n} 筆`);route()}catch{toast('檔案格式不正確')}}
+const IMG=/^data:image\/[\w+]+;base64,[\w+/=]+$/;function clean(o){if(o.kind==='rec'&&o.d){for(const k of['ph','ph2'])if(o.d[k])o.d[k]=[].concat(o.d[k]).filter(x=>IMG.test(x?.s));if(o.sign?.sig&&!IMG.test(o.sign.sig))o.sign.sig='';if(o.d.geo)o.d.geo={lat:+o.d.geo.lat||0,lng:+o.d.geo.lng||0}}delete o.demo;return o}
+let syT,busy=false;function schedPush(){if(S.sync?.url){clearTimeout(syT);syT=setTimeout(sync,1500)}syncUI()}
+function syncUI(){const e=$('#sync');if(!e)return;const d=[...ALL.values()].filter(o=>o.dirty).length;e.textContent=!S.sync?.url?'本機模式':!navigator.onLine?`離線｜待上傳 ${d}`:S.sync.err?'同步異常':d?`上傳中 ${d}`:S.sync.at?'已同步 '+tm(S.sync.at).split(' ')[1]:''}
+async function api(q){const r=await fetch(S.sync.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...q,key:S.sync.key})});const j=await r.json();if(!j.ok)throw new Error(j.err==='key'?'同步密碼錯誤':j.err||'同步失敗');return j}
+async function sync(force){if(!S.sync?.url||busy||!navigator.onLine){syncUI();return}busy=true;let n=0;try{
+ const D=[...ALL.values()].filter(o=>o.dirty&&!o.demo&&(o.kind==='proj'||o.kind==='rec'));
+ for(let i=0;i<D.length;i+=8){const B=D.slice(i,i+8);await api({op:'push',items:B.map(({dirty,...x})=>x)});for(const o of B){const c=ALL.get(o.id);if(c&&c.upd===o.upd){delete c.dirty;await tx('readwrite',s=>s.put(c))}}}
+ for(let k=0;k<50;k++){const j=await api({op:'pull',since:S.sync.last||0,p:MGR?'':S.p});for(const o of j.items){const c=ALL.get(o.id);if(c&&(c.dirty?c.upd>=o.upd:c.upd>=o.upd))continue;clean(o);ALL.set(o.id,o);await tx('readwrite',s=>s.put(o));n++;notify(o,c)}S.sync.last=j.last;if(!j.more)break}
+ S.sync.at=Date.now();S.sync.err=''}catch(e){S.sync.err=e.message}finally{busy=false;await putSet();syncUI();if(n)refresh()}}
+setInterval(()=>sync(),30000);addEventListener('online',()=>sync());addEventListener('offline',syncUI);
+function refresh(){bell();if(cur||['pe','set','setup','sudo'].includes(view))return;if(view==='r'&&MGR&&($('#snote')?.value||app.dataset.sig))return;const y=scrollY;route().then(()=>scrollTo(0,y))}
+function notify(o,old){if(o.kind!=='rec'||!T[o.t])return;let m='';const p=P(o.p)?.n||'';
+ if(MGR&&T[o.t].sign&&o.st==='待簽核'&&old?.st!=='待簽核')m=`${o.by} 送出${T[o.t].n}（${p}），等待簽核`;
+ if(!MGR&&o.by===S.me&&old&&old.st!==o.st&&(o.st==='已簽核'||o.st==='退回'))m=`${T[o.t].n}（${rdate(o)}）已被主管${o.st==='已簽核'?'簽核':'退回'}`;
+ if(!m)return;toast(m,5000);try{if(Notification.permission==='granted'&&document.hidden)new Notification('新舜營造',{body:m,icon:`icon-${ROLE}-192.png`})}catch{}}
+function remindCheck(){if(MGR)return;const D=today(),k='_rem_'+D;try{if(localStorage.getItem(k))return}catch{}const a=recs(S.p,'rem').filter(r=>!r.d.ok&&r.d.due&&r.d.due<=D);if(a.length){toast(`今天有 ${a.length} 項重要事項到期`,5000);try{if(Notification.permission==='granted')new Notification('新舜營造｜重要事項',{body:a.map(r=>r.d.title).join('、')})}catch{}try{localStorage.setItem(k,1)}catch{}}}
+
+/* ---------- 範例資料（虛構，只存在本機、不會同步） ---------- */
+function pic(t,h,k,day){const c=document.createElement('canvas');c.width=640;c.height=480;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,`hsl(${h},48%,70%)`);gr.addColorStop(1,'#eef1f2');g.fillStyle=gr;g.fillRect(0,0,640,256);
+ g.fillStyle='#7d8f6a';g.fillRect(0,200,640,56);for(let i=0;i<8;i++){g.fillStyle=`hsl(110,${25+i*3}%,${30+i*2}%)`;g.beginPath();g.arc(30+i*85,210,22+i%3*8,0,7);g.fill()}
+ g.fillStyle='#a38f74';g.fillRect(0,256,640,224);g.fillStyle='#8f7c63';for(let i=0;i<30;i++)g.fillRect((i*137)%640,266+(i*71)%200,14,5);
+ if(k==='road'){g.fillStyle='#55585c';g.beginPath();g.moveTo(265,256);g.lineTo(375,256);g.lineTo(610,480);g.lineTo(30,480);g.fill();g.strokeStyle='#f4f4f0';g.lineWidth=5;g.setLineDash([24,24]);g.beginPath();g.moveTo(320,260);g.lineTo(320,480);g.stroke();g.setLineDash([])}
+ if(k==='rebar'){g.strokeStyle='#5b3a24';g.lineWidth=4;for(let i=0;i<12;i++){g.beginPath();g.moveTo(50+i*46,290);g.lineTo(16+i*52,470);g.stroke()}for(let j=0;j<5;j++){g.beginPath();g.moveTo(24,300+j*38);g.lineTo(616,300+j*38);g.stroke()}}
+ if(k==='form'){g.fillStyle='#c9a46b';g.fillRect(120,136,400,240);g.strokeStyle='#8d6b3c';g.lineWidth=3;for(let i=0;i<6;i++)g.strokeRect(120+i*66,136,66,240)}
+ if(k==='pipe'){g.fillStyle='#9aa3a8';g.fillRect(0,320,640,72);g.fillStyle='#2f6fa8';g.fillRect(0,336,640,32);g.fillStyle='#e04a2a';g.fillRect(290,316,56,80)}
+ if(k==='ditch'){g.fillStyle='#b9b6ae';g.fillRect(160,256,320,224);g.fillStyle='#6f8f9e';g.fillRect(208,256,224,224)}
+ if(k==='crane'){g.strokeStyle='#e0a21a';g.lineWidth=8;g.beginPath();g.moveTo(416,416);g.lineTo(416,96);g.lineTo(136,160);g.stroke();g.lineWidth=2;g.beginPath();g.moveTo(184,152);g.lineTo(184,304);g.stroke();g.fillStyle='#555';g.fillRect(152,304,64,32)}
+ g.fillStyle='#000000a0';g.fillRect(0,432,640,48);g.fillStyle='#fff';g.font='bold 22px sans-serif';g.fillText(t,18,464);g.fillStyle='#ffb02e';g.font='bold 20px monospace';g.fillText(day.replace(/-/g,'/'),500,32);return c.toDataURL('image/jpeg',.7)}
+async function seed(){const D=today(),O=[],now=Date.now();let n=0;const id=()=>'demo-r'+(++n);
+ const ch=m=>Math.floor(m/1000)+'+'+String(m%1000).padStart(3,'0'),cs=(a,s,k)=>[...Array(k)].map((_,i)=>ch(a+i*s));
+ const PJ=[
+ {id:'demo-p1',ord:1,type:'new',n:'麻豆區南勢里聯絡道路拓寬工程',owner:'○○局',amt:'約 6.96 億',eng:'陳工程師',start:addD(D,-210),end:addD(D,330),off:-15,k:'road',items:[{k:'A',n:'地下管線遷移',w:30,secs:cs(1200,100,6)},{k:'B',n:'排水溝',w:40,secs:cs(1200,100,6)},{k:'C',n:'瀝青鋪面',w:30,secs:cs(1200,100,6)}]},
+ {id:'demo-p2',ord:2,type:'new',n:'善化區排水幹線改善工程',owner:'○○局',amt:'約 2.85 億',eng:'林工程師',start:addD(D,-150),end:addD(D,240),off:-14,k:'ditch',items:[{k:'A',n:'圍堰及導水',w:15,secs:cs(0,150,6)},{k:'B',n:'RC 箱涵',w:60,secs:cs(0,150,6)},{k:'C',n:'回填及路面復舊',w:25,secs:cs(0,150,6)}]},
+ {id:'demo-p3',ord:3,type:'new',n:'官田區工業區聯外道路新闢工程',owner:'○○分署',amt:'約 4.12 億',eng:'黃工程師',start:addD(D,-300),end:addD(D,180),off:-19,k:'crane',items:[{k:'A',n:'路基工程',w:25,secs:cs(2000,200,6)},{k:'B',n:'橋梁（P1~P5）',w:45,secs:['A1','P1','P2','P3','P4','P5']},{k:'C',n:'瀝青鋪面',w:30,secs:cs(2000,200,6)}]},
+ {id:'demo-q1',ord:4,type:'repair',n:'麻豆區行政中心屋頂防水修繕工程',owner:'○○區公所',amt:'約 680 萬',eng:'許工程師',start:addD(D,-40),end:addD(D,25),off:-17,k:'form',items:[{k:'A',n:'舊防水層刨除',w:30,secs:['東側','中段','西側']},{k:'B',n:'底漆及中塗',w:40,secs:['東側','中段','西側']},{k:'C',n:'面塗及收頭',w:30,secs:['東側','中段','西側']}]},
+ {id:'demo-q2',ord:5,type:'repair',n:'下營區國小校舍外牆修繕工程',owner:'○○國小',amt:'約 1,250 萬',eng:'吳工程師',start:addD(D,-30),end:addD(D,60),off:-12,k:'crane',items:[{k:'A',n:'施工架',w:20,secs:['北向','東向','南向','西向']},{k:'B',n:'外牆剔除打底',w:40,secs:['北向','東向','南向','西向']},{k:'C',n:'磁磚黏貼',w:40,secs:['北向','東向','南向','西向']}]},
+ {id:'demo-q3',ord:6,type:'repair',n:'佳里區活動中心耐震補強工程',owner:'○○區公所',amt:'約 2,100 萬',eng:'吳工程師',start:addD(D,-10),end:addD(D,120),off:-3,k:'rebar',items:[{k:'A',n:'柱擴大補強',w:45,secs:['1F 東','1F 西','2F 東','2F 西']},{k:'B',n:'剪力牆增設',w:35,secs:['1F','2F']},{k:'C',n:'裝修復原',w:20,secs:['1F','2F']}]}];
+ const V={new:['協昌土木','聯鋒鋼筋','泰興混凝土','宏達機電','正泰交通'],repair:['永固防水','金泰泥作','協昌土木','聯鋒鋼筋']};
+ const val=(p,ii,j,d)=>{const t=Math.round(p.off+ii*7+j*2.6+(ii%2?1:0)),u=t+4;return d>=u?100:d>=t?50:0};
+ const state=(p,d)=>Object.fromEntries(p.items.map((x,ii)=>[x.k,x.secs.map((_,j)=>val(p,ii,j,d))]));
+ const TS={'demo-p1':'待簽核','demo-p2':'草稿','demo-p3':'待簽核','demo-q1':'已簽核','demo-q2':null,'demo-q3':'待簽核'};
+ const sig=(d,h)=>({by:'王協理',title:'工務協理',at:new Date(addD(D,d)+'T'+h).getTime(),note:'',ok:true});
+ const rec=(p,t,o,st,d)=>{const r={id:id(),kind:'rec',demo:1,p:p.id,t,by:p.eng,upd:now-n*5e3,d:o};if(st){r.st=st;if(st!=='草稿')r.subAt=new Date(addD(D,d||0)+'T17:30').getTime()-(d?0:3600e3*(n%4+1))}if(st==='已簽核'){r.sign=sig(Math.min(0,(d||0)+1),'08:40');if(!d)r.sign.at=now-1800e3}O.push(r);return r};
+ for(const p of PJ){const{off,k,...x}=p;O.push({...x,kind:'proj',demo:1,upd:now});const vs=V[p.type];
+  for(let d=-13;d<=0;d++){const day=addD(D,d);if(new Date(day+'T12:00').getDay()===0||day<p.start)continue;let st=d===0?TS[p.id]:'已簽核';if(d===0&&!st)continue;if(p.id==='demo-p2'&&d===-1)st='退回';
+   const a=state(p,d),b=state(p,d-1),ch=[];p.items.forEach(x=>x.secs.forEach((z,j)=>{if(a[x.k][j]!==b[x.k][j])ch.push(`${x.n} ${z} ${a[x.k][j]===100?'完成':'施作中'}`)}));
+   const r=rec(p,'log',{date:day,w1:['晴','晴','陰'][(d+20)%3],w2:['晴','陰','雨','晴'][(d+20)%4],prog:a,work:ch.length?ch.join('；'):`${p.items.find(x=>itemPct(x,a[x.k])<100)?.n||'收尾'}持續施工`,men:[{v:vs[0],t:p.type==='new'?'模板工':'泥作工',q:6+(d+13)%4},{v:vs[1],t:p.type==='new'?'鋼筋工':'普通工',q:4+(d+13)%3},{v:vs[2],t:'普通工',q:3}],mac:p.type==='new'?[{v:'挖土機 PC200',q:2},{v:'傾卸卡車',q:3}]:[{v:'小型吊料機',q:1}],safe:'工前危害告知完成，開口及臨邊防護檢查正常。',next:`${p.items.find(x=>itemPct(x,a[x.k])<100)?.n||'收尾'}持續施作`,note:d===0&&p.id==='demo-p1'?'台電管線遷移時程影響 1+400 排水溝施作，請協助與台電協調。':'',ph:d>=-1?[{s:pic(`${p.items[0].n}`,p.type==='new'?205:30,k,day),c:p.items[0].n+' 施工情形'},{s:pic('工區全景',p.type==='new'?210:35,'road',day),c:'工區全景'}]:[]},st,d);
+   if(st==='退回')r.sign={by:'王協理',title:'工務協理',at:new Date(D+'T09:10').getTime(),note:'出工人數與照片不符，請補正並補拍箱涵施工照片。',ok:false}}
+  rec(p,'meet',{date:addD(D,-3),title:p.type==='new'?'第 12 次廠商協調會議':'施工協調會議',loc:'工務所會議室',chair:'工地主任',who:vs.join('、'),it:[{a:'本週施工排程',b:'依三週工作進度表執行，週四前完成材料進場',v:vs[0],d:addD(D,1),st:'未完成'},{a:'工安改善',b:'臨邊護欄補強',v:vs[0],d:addD(D,-1),st:'已完成'}]},'已簽核',-3)}
+ const p1=PJ[0];rec(p1,'meet',{date:addD(D,-1),title:'第 13 次廠商協調會議',loc:'工務所會議室',chair:'工地主任 張主任',who:'協昌土木、聯鋒鋼筋、泰興混凝土、宏達機電、正泰交通',it:[{a:'台電管線遷移',b:'宏達機電協調台電於下週三前完成 1+400 手孔遷移',v:'宏達機電',d:addD(D,2),st:'未完成'},{a:'排水溝澆置',b:'週四上午澆置 1+300~1+400，泰興混凝土提前確認車次',v:'泰興混凝土',d:addD(D,2),st:'未完成'},{a:'夜間交維',b:'增設照明 4 組',v:'正泰交通',d:addD(D,-1),st:'未完成'}],ph:[{s:pic('協調會議',30,'form',addD(D,-1)),c:'會議情形'}]},'待簽核',-1);
+ for(const p of PJ.slice(0,3)){const ws=addD(mon(D),-7);rec(p,'week',{ws,done:'依計畫完成各段施作。',next:'持續依三週工作進度表施作。',issue:''},'已簽核',-2)}
+ PJ.slice(0,3).forEach((p,i)=>rec(p,'w3',{ws:mon(D),it:p.items.map((x,j)=>({a:x.n,s:addD(mon(D),j*3),e:addD(mon(D),j*3+8+j*2),v:V.new[j]})).concat([{a:'交通維持',s:mon(D),e:addD(mon(D),20),v:'正泰交通'}])},i?'已簽核':'待簽核',i?-3:-1));
+ const tq=(n,bad)=>TP.find(x=>x.n===n).i.map((a,i)=>({a,r:i===bad?'不合格':'合格',b:i===bad?'局部需修正，已通知廠商':''}));
+ rec(p1,'qc',{date:D,tpl:'鋼筋工程',loc:'1+300~1+400 排水溝',vendor:'聯鋒鋼筋',it:tq('鋼筋工程',4),ph:[{s:pic('保護層墊塊檢查',205,'rebar',D),c:'保護層檢查'}]});
+ rec(p1,'qc',{date:addD(D,-2),tpl:'混凝土澆置',loc:'1+200~1+300 排水溝',vendor:'泰興混凝土',it:tq('混凝土澆置',-1)});
+ rec(PJ[2],'qc',{date:addD(D,-1),tpl:'模板工程',loc:'P3 帽梁',vendor:'協昌土木',it:tq('模板工程',2)});
+ rec(p1,'defect',{date:addD(D,-6),cat:'安全衛生',loc:'1+350 開挖區',vendor:'協昌土木',title:'開挖區護欄缺口未封閉',due:addD(D,-4),st2:'待改善',ph:[{s:pic('護欄缺口',205,'road',addD(D,-6)),c:'改善前'}]});
+ rec(p1,'defect',{date:addD(D,-3),cat:'品質',loc:'1+250 排水溝側牆',vendor:'泰興混凝土',title:'側牆局部蜂窩',due:addD(D,3),st2:'待複查',ph:[{s:pic('側牆蜂窩',200,'ditch',addD(D,-3)),c:'改善前'}],ph2:[{s:pic('修補後',200,'ditch',addD(D,-1)),c:'修補後'}]});
+ rec(p1,'defect',{date:addD(D,-12),cat:'環境',loc:'工區出入口',vendor:'協昌土木',title:'出入口洗車設施積泥',due:addD(D,-9),st2:'已結案',memo:'已清理並增設沉砂池'});
+ rec(PJ[1],'defect',{date:addD(D,-2),cat:'品質',loc:'0+450 箱涵',vendor:'泰興混凝土',title:'箱涵冷縫止水帶外露',due:addD(D,5),st2:'待改善'});
+ rec(PJ[4],'defect',{date:addD(D,-2),cat:'品質',loc:'東向 3F 外牆',vendor:'金泰泥作',title:'新貼磁磚局部空鼓',due:addD(D,3),st2:'待改善'});
+ rec(p1,'survey',{date:addD(D,-4),title:'台電手孔遷移會勘',loc:'1+400 右側',who:'台電○○區處、宏達機電、監造單位',geo:{lat:23.1817,lng:120.2475},res:'手孔需往外側遷移 1.5 m，台電同意配合。',todo:'宏達機電提送遷移圖說；台電排定停電時間。',ph:[{s:pic('既有手孔',205,'road',addD(D,-4)),c:'既有手孔位置'}]});
+ rec(p1,'survey',{date:addD(D,-9),title:'既有排水銜接會勘',loc:'1+200 起點',who:'業主、監造單位',res:'既有排水溝高程較設計低 12 cm，需調整銜接段。',todo:'提送銜接段變更圖說。'});
+ rec(PJ[5],'survey',{date:addD(D,-6),title:'既有柱裂縫會勘',loc:'1F 東側',who:'結構技師、業主',res:'柱裂縫寬 0.3 mm，增列環氧樹脂灌注。',todo:'提送追加估價。'});
+ rec(p1,'rem',{title:'台電管線遷移協調會',due:D,tm:'10:00',memo:'帶遷移圖說'});
+ rec(p1,'rem',{title:'提送第 3 期估驗資料',due:addD(D,1),tm:'17:00'});
+ rec(p1,'rem',{title:'工程保險續保文件',due:addD(D,-1),tm:'',memo:'向總公司確認'});
+ for(const o of O)await tx('readwrite',s=>s.put(o)),ALL.set(o.id,o);await tx('readwrite',s=>s.put({id:'_seeded',kind:'meta'}))}
+
+
+if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+(async()=>{try{db=await openDB();const a=await tx('readonly',s=>s.getAll());for(const o of a||[])if(o.kind==='proj'||o.kind==='rec')ALL.set(o.id,o);S=(a||[]).find(o=>o.id===SETK)||{id:SETK,kind:'set'};
+ if(!S.init){S.init=1;if(MGR){S.me??='王協理';S.title??='工務協理'}if(![...ALL.values()].length&&!(a||[]).some(o=>o.id==='_seeded'))await seed();if(!MGR&&!S.me&&P('demo-p1')){S.me='陳工程師';S.p='demo-p1'}await putSet()}
+ navigator.storage?.persist?.();try{bc=new BroadcastChannel('xinshun-office');bc.onmessage=async e=>{const o=await tx('readonly',s=>s.get(e.data));if(!o)return;const old=ALL.get(o.id);ALL.set(o.id,o);notify(o,old);refresh()}}catch{}}
+ catch(e){db=null;app.innerHTML='<div class="warn">這個瀏覽器無法保存資料（可能是無痕模式）。請改用一般模式的 Chrome、Edge 或 Safari 開啟。</div>';return}
+ route();sync();remindCheck()})();
+</script>
+</body>
+</html>
